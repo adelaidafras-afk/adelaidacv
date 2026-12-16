@@ -17,6 +17,28 @@
   .pdf-preview-pages .pdf-preview-hint { font-size: 13px; margin: 0; }
   .pdf-preview-page { display: block; min-width: 0; overflow: hidden; border: 1px solid #d2d7e4; border-radius: 8px; background: #fff; cursor: zoom-in; }
   .pdf-preview-page img { display: block; width: 100%; height: auto; }
+  /* Tiny desktop companion */
+  .retro-footer { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
+  .desktop-pet { width: 218px; max-width: 100%; text-align: left; }
+  .pet-scene { display: flex; align-items: flex-end; justify-content: flex-start; gap: 5px; }
+  .pet-button { padding: 0; background: transparent; border: 0; border-radius: 6px; color: inherit; position: relative; }
+  .pet-button canvas, .pet-treat-ghost { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+  .pet-dog canvas { width: 144px; height: 102px; filter: drop-shadow(0 3px 1px #182e3640); }
+  .pet-bowl { cursor: grab; touch-action: none; margin-bottom: 4px; }
+  .pet-bowl:active { cursor: grabbing; }
+  .pet-bowl canvas { width: 63px; height: 45px; }
+  .pet-bowl[aria-pressed="true"] { outline: 2px dashed #fff8; outline-offset: 3px; }
+  .pet-message { font-size: 11px; line-height: 1.35; margin: 3px 0 0; min-height: 30px; color: white; text-shadow: 0 1px 3px #142a36, 0 1px 8px #142a36; }
+  .pet-treat-ghost { position: fixed; width: 42px; height: 27px; pointer-events: none; z-index: 20; transform: translate(-50%, -50%); filter: drop-shadow(2px 3px 1px #0005); }
+  .pet-dog.is-fed { animation: pet-bounce .5s ease-in-out 2; }
+  @keyframes pet-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @media(max-width: 760px) {
+    .retro-footer { justify-self: center; align-self: end; align-items: center; width: 100%; margin-top: 12px; }
+    .desktop-pet { text-align: center; }
+    .pet-scene { justify-content: center; }
+    .pet-message { text-align: center; }
+  }
+  @media(prefers-reduced-motion: reduce) { .pet-dog.is-fed { animation: none; } }
 </style></head>
 <body>
 <header class="topbar"><a class="brand" href="#" aria-label="Namizje"><span class="brand-mark">af.</span><span>Adelaida Fras</span></a><div class="top-right"><span id="clock"></span><button class="contact-top" data-open="contact">Kontakt</button></div></header>
@@ -36,7 +58,18 @@
     <div class="dock-app"><img src="assets/icons/photoshop.png" alt=""><span>Photoshop</span></div>
     <div class="dock-app"><img src="assets/icons/figma.png" alt=""><span>Figma</span></div>
     <div class="dock-app"><img src="assets/icons/word.png" alt=""><span>Word</span></div>
-  </div></section><footer class="retro-footer">© <span id="year"></span> Adelaida Fras</footer>
+  </div></section><footer class="retro-footer"><div class="desktop-pet" aria-label="Pikselirani kuža">
+  <div class="pet-scene">
+    <button class="pet-button pet-dog" type="button" aria-label="Nahrani kužka">
+      <canvas id="pet-dog-canvas" width="48" height="34" aria-hidden="true"></canvas>
+    </button>
+    <button class="pet-button pet-bowl" type="button" aria-label="Vzemi priboljšek iz posodice" aria-pressed="false">
+      <canvas id="pet-bowl-canvas" width="21" height="15" aria-hidden="true"></canvas>
+    </button>
+  </div>
+  <p class="pet-message" id="pet-message" aria-live="polite">Povleci priboljšek do kužka ali se dotakni posodice in kužka.</p>
+</div>
+<div>© <span id="year"></span> Adelaida Fras</div></footer>
 </main>
 <dialog id="window" aria-label="Vsebina portfolia"><div class="window-head"><div class="window-controls"><button id="close-window" aria-label="Zapri mapo" title="Zapri">×</button></div><div id="window-title"></div><button id="home-window">Namizje</button></div><div class="window-body" id="window-body"></div></dialog>
 <template id="about"><div class="content"><p class="section-kicker">O MENI</p><div class="about-profile"><img src="assets/avatar.webp" alt="Adelaida Fras s kužkom"><div><h2>Adelaida Fras</h2><p>Marketing manager</p></div></div><p class="big-par">Digitalna entuziastka, ki se večno trudi zmanjšati čas pred zaslonom. Sem pa zato na tekočem s trendi, imam večen »I can do that, too« mindset in se trudim rešiti še tako nerešljiv projekt.</p><div class="two-col"><article class="inner-card"><h3>Kaj prinašam ekipi</h3><ul><li>Razvoj blagovnih znamk in doslednih vizualnih identitet.</li><li>Načrtovanje kampanj, priprava vsebin in upravljanje digitalnih kanalov.</li><li>Izdelava spletnih strani in marketinških gradiv.</li><li>Koordinacija izvajalcev, ekip, proračunov in dogodkov.</li></ul></article><article class="inner-card focus"><h3>Kaj sama iščem</h3><ul><li>Okolje, odprto za nove ideje, in raznovrstne naloge, pri katerih lahko pokažem več svojih plati. Predvsem pa ekipo, ki se zna tudi v težkih trenutkih nasmejati kakšni »fotrski« šali.</li><li>Občasno delo od doma (Kras je krasen, primorska avtocesta pa žal ni).</li></ul></article></div><h3>Moja pot</h3><div class="timeline"><div><b>Narayan Foods</b><span>Marketing Manager · 2022–danes</span></div><div><b>Plantea</b><span>Marketing Manager · 2024–2025</span></div><div><b>VouchForMe</b><span>Marketing Manager · 2021–2022</span></div><div><b>Publicis Groupe</b><span>Media Assistant and Planner · 2020</span></div><div><b>Spalni center Maremico</b><span>Content Creator · 2018–2019</span></div></div><div class="actions"><button class="dark-btn" data-open="cv">Odpri CV (PDF)</button><button class="light-btn" data-open="projects">Oglej si projekte</button></div></div></template>
@@ -49,4 +82,101 @@
 <aside class="fair-notes"><p class="section-kicker" id="fair-stage">MOJA VLOGA · KONCEPT</p><h3 id="pin-heading">Vizualna identiteta</h3><p id="pin-text"></p><div class="pin-list" id="pin-list"></div></aside></div>
 <div class="fair-summary"><b>Celostno vodenje sejmov</b><div class="tags"><span>Koncept & dizajn</span><span>Priprava tiskovin</span><span>Koordinacija ekipe</span><span>Logistika</span></div></div></div></template>
 <template id="contact"><div class="content"><p class="section-kicker">KONTAKT</p><h2>Povežimo se.</h2><p>Veselim se pogovora o marketingu, blagovnih znamkah in novih projektih.</p><div class="contact-links"><a href="mailto:adelaidafras@gmail.com">adelaidafras@gmail.com</a><a href="tel:+38640890858">+386 40 890 858</a><a href="https://www.linkedin.com/in/adelaida-fras/" target="_blank" rel="noopener">LinkedIn · Adelaida Fras</a></div><button class="dark-btn" data-open="cv">Odpri CV</button></div></template>
-<template id="gallery"><div class="content gallery-content"><h2>Živalski album</h2><p id="gallery-count">10 mest za fotografije</p><div id="gallery-grid" class="gallery-grid"></div><div id="gallery-lightbox" class="gallery-lightbox" hidden><button id="photo-back" class="light-btn">Nazaj v galerijo</button><img id="gallery-large" alt=""></div></div></template><script src="app.js"></script></body></html>
+<template id="gallery"><div class="content gallery-content"><h2>Živalski album</h2><p id="gallery-count">10 mest za fotografije</p><div id="gallery-grid" class="gallery-grid"></div><div id="gallery-lightbox" class="gallery-lightbox" hidden><button id="photo-back" class="light-btn">Nazaj v galerijo</button><img id="gallery-large" alt=""></div></div></template><script src="app.js"></script><script>
+(() => {
+  const dog = document.querySelector('.pet-dog');
+  const bowl = document.querySelector('.pet-bowl');
+  const dc = document.getElementById('pet-dog-canvas').getContext('2d');
+  const bc = document.getElementById('pet-bowl-canvas').getContext('2d');
+  const message = document.getElementById('pet-message');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const ink='#362c2a', tan='#c69461', gold='#e6b983', light='#f4ddba', shade='#936747', ear='#645044';
+  const r=(c,x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
+  const heart=(c,x,y)=>{r(c,x+1,y,2,1,'#ffb3a9');r(c,x+4,y,2,1,'#ffb3a9');r(c,x,y+1,7,2,'#e76a7a');r(c,x+1,y+3,5,1,'#e76a7a');r(c,x+2,y+4,3,1,'#e76a7a');r(c,x+3,y+5,1,1,'#e76a7a')};
+  let selected=false, fed=false, frame=0, timer=0, pointer=null, ghost=null, suppressClick=false;
+  function paintDog(){
+    dc.clearRect(0,0,48,34);
+    r(dc,8,31,34,2,'#293b3155');r(dc,12,30,27,1,'#293b3155');
+    // Tail, alternating positions
+    const wag = fed || selected ? frame%2 : (frame%8===0 ? 1:0);
+    if(wag){r(dc,3,20,7,4,ink);r(dc,2,17,5,4,ink);r(dc,4,18,3,3,gold);r(dc,5,21,5,2,tan);r(dc,8,23,7,3,ink);r(dc,9,23,6,2,tan);}
+    else{r(dc,3,25,11,4,ink);r(dc,2,23,5,4,ink);r(dc,4,24,3,2,gold);r(dc,5,26,10,2,tan);}
+    // Seated body and back leg
+    r(dc,12,20,17,10,ink);r(dc,15,16,14,14,ink);r(dc,18,14,11,9,ink);
+    r(dc,13,22,14,7,tan);r(dc,16,18,12,9,tan);r(dc,19,15,9,6,gold);
+    r(dc,13,25,11,4,shade);r(dc,15,23,9,5,gold);r(dc,16,25,8,4,tan);
+    r(dc,12,28,13,3,ink);r(dc,13,28,11,2,gold);
+    // Chest and front paws
+    r(dc,25,17,9,13,ink);r(dc,26,18,7,11,light);r(dc,27,24,4,5,gold);
+    r(dc,28,28,7,3,ink);r(dc,29,28,5,2,light);r(dc,33,26,4,5,ink);r(dc,34,27,2,3,tan);
+    // Head outline, muzzle and fur
+    r(dc,21,5,14,13,ink);r(dc,23,3,10,3,ink);r(dc,34,8,4,10,ink);r(dc,37,11,7,6,ink);r(dc,24,17,12,3,ink);
+    r(dc,24,4,8,3,gold);r(dc,22,6,12,11,gold);r(dc,34,9,3,8,tan);r(dc,25,16,10,3,gold);
+    r(dc,35,12,8,4,light);r(dc,34,15,7,2,light);r(dc,42,11,3,4,ink);r(dc,43,12,1,1,'#b3a18d');
+    // floppy ear and face
+    r(dc,20,6,7,10,ink);r(dc,21,6,5,9,ear);r(dc,22,8,2,8,shade);r(dc,24,14,2,2,ear);
+    if(fed){r(dc,32,8,3,1,ink);r(dc,32,9,1,1,ink);r(dc,34,9,1,1,ink);r(dc,37,16,5,2,ink);r(dc,39,17,3,3,'#e98a8b');}
+    else{r(dc,32,8,3,3,ink);r(dc,33,8,1,1,'#fff6eb');r(dc,37,16,4,1,ink);}
+    // Collar
+    r(dc,25,19,10,2,'#9b554b');r(dc,29,20,2,2,'#f5cb6b');
+    if(fed){heart(dc,36,1);if(frame%2===0)heart(dc,15,2);}
+  }
+  function biscuit(c,x,y){
+    r(c,x+1,y+1,2,2,'#71452c');r(c,x,y+2,4,4,'#71452c');r(c,x+3,y+3,8,2,'#71452c');r(c,x+10,y+2,4,4,'#71452c');
+    r(c,x+1,y+2,2,3,'#dda35e');r(c,x+3,y+3,8,2,'#edc486');r(c,x+11,y+2,2,3,'#dda35e');r(c,x+5,y+3,1,1,'#f8deb0');r(c,x+8,y+4,1,1,'#b97d47')
+  }
+  function paintBowl(){
+    bc.clearRect(0,0,21,15);r(bc,3,13,16,1,'#293b3155');
+    r(bc,1,6,19,5,ink);r(bc,3,10,15,4,ink);r(bc,2,7,17,3,'#aad0c5');r(bc,4,10,13,3,'#719c91');r(bc,5,10,10,1,'#c7e4d8');
+    r(bc,3,6,15,2,'#4e6258');
+    biscuit(bc,3,2);r(bc,7,10,2,1,'#e9eee5');r(bc,10,10,2,1,'#e9eee5');r(bc,8,11,3,1,'#e9eee5');
+  }
+  function selectTreat(on){
+    selected=on;bowl.setAttribute('aria-pressed',String(on));
+    if(on)message.textContent='Priboljšek je pripravljen! Klikni kužka.';
+    else if(!fed)message.textContent='Povleci priboljšek do kužka ali se dotakni posodice in kužka.';
+    paintDog();
+  }
+  function feed(){
+    if(!selected)return;
+    clearTimeout(timer);selected=false;bowl.setAttribute('aria-pressed','false');
+    fed=true;message.textContent='Hvala za priboljšek! ♡';
+    dog.classList.remove('is-fed');void dog.offsetWidth;dog.classList.add('is-fed');paintDog();
+    timer=setTimeout(()=>{fed=false;dog.classList.remove('is-fed');if(!selected)selectTreat(false);paintDog()},2400);
+  }
+  function updateGhost(e){
+    if(!ghost){
+      ghost=document.createElement('canvas');ghost.width=14;ghost.height=9;ghost.className='pet-treat-ghost';ghost.setAttribute('aria-hidden','true');
+      biscuit(ghost.getContext('2d'),0,0);document.body.append(ghost);
+    }
+    ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';
+  }
+  function clearGhost(){if(ghost){ghost.remove();ghost=null;}}
+  bowl.addEventListener('pointerdown',e=>{
+    if(e.button!==0||pointer)return;
+    pointer={id:e.pointerId,x:e.clientX,y:e.clientY,dragged:false};
+    bowl.setPointerCapture(e.pointerId);
+  });
+  bowl.addEventListener('pointermove',e=>{
+    if(!pointer||pointer.id!==e.pointerId)return;
+    if(!pointer.dragged && Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>5){pointer.dragged=true;selectTreat(true);}
+    if(pointer.dragged)updateGhost(e);
+  });
+  bowl.addEventListener('pointerup',e=>{
+    if(!pointer||pointer.id!==e.pointerId)return;
+    if(pointer.dragged){
+      const box=dog.getBoundingClientRect();
+      if(e.clientX>=box.left && e.clientX<=box.right && e.clientY>=box.top && e.clientY<=box.bottom)feed();
+      else selectTreat(false);
+      suppressClick=true;setTimeout(()=>{suppressClick=false},100);
+    }
+    clearGhost();pointer=null;
+  });
+  bowl.addEventListener('pointercancel',()=>{pointer=null;clearGhost();selectTreat(false)});
+  bowl.addEventListener('click',()=>{if(!suppressClick)selectTreat(!selected)});
+  dog.addEventListener('click',()=>{if(selected)feed();else if(!fed)message.textContent='Najprej izberi priboljšek iz posodice.'});
+  paintDog();paintBowl();
+  setInterval(()=>{if(!reduce.matches && !document.hidden){frame++;paintDog()}},180);
+})();
+
+</script></body></html>
